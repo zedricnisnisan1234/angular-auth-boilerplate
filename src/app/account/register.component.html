@@ -1,0 +1,80 @@
+<div class="row justify-content-center mt-4">
+  <div class="col-md-6">
+    <div class="card p-4">
+      <h4 class="mb-4">Register</h4>
+
+      <div class="alert alert-success" *ngIf="success">
+        ✅ Registration successful! Check your email for verification instructions.
+        <br><a routerLink="/account/login">Go to Login</a>
+      </div>
+
+      <form [formGroup]="form" (ngSubmit)="onSubmit()" *ngIf="!success">
+        <div class="row">
+          <div class="col-md-3 mb-3">
+            <label class="form-label">Title</label>
+            <select formControlName="title" class="form-select"
+              [class.is-invalid]="submitted && f['title'].errors">
+              <option value="">--</option>
+              <option>Mr</option>
+              <option>Mrs</option>
+              <option>Ms</option>
+              <option>Dr</option>
+            </select>
+            <div class="invalid-feedback">Required</div>
+          </div>
+          <div class="col-md-4 mb-3">
+            <label class="form-label">First Name</label>
+            <input type="text" formControlName="firstName" class="form-control"
+              [class.is-invalid]="submitted && f['firstName'].errors">
+            <div class="invalid-feedback">Required</div>
+          </div>
+          <div class="col-md-5 mb-3">
+            <label class="form-label">Last Name</label>
+            <input type="text" formControlName="lastName" class="form-control"
+              [class.is-invalid]="submitted && f['lastName'].errors">
+            <div class="invalid-feedback">Required</div>
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Email</label>
+          <input type="email" formControlName="email" class="form-control"
+            [class.is-invalid]="submitted && f['email'].errors">
+          <div class="invalid-feedback">Valid email required</div>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Password</label>
+          <input type="password" formControlName="password" class="form-control"
+            [class.is-invalid]="submitted && f['password'].errors">
+          <div class="invalid-feedback">Min 6 characters</div>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Confirm Password</label>
+          <input type="password" formControlName="confirmPassword" class="form-control"
+            [class.is-invalid]="submitted && (f['confirmPassword'].errors || form.errors?.['passwordMismatch'])">
+          <div class="invalid-feedback">Passwords must match</div>
+        </div>
+
+        <div class="mb-3 form-check">
+          <input type="checkbox" formControlName="acceptTerms" class="form-check-input"
+            [class.is-invalid]="submitted && f['acceptTerms'].errors">
+          <label class="form-check-label">I accept the terms and conditions</label>
+          <div class="invalid-feedback">You must accept the terms</div>
+        </div>
+
+        <div class="alert alert-danger" *ngIf="error">{{error}}</div>
+
+        <button class="btn btn-primary w-100" [disabled]="loading">
+          <span *ngIf="loading" class="spinner-border spinner-border-sm me-2"></span>
+          Register
+        </button>
+      </form>
+
+      <div class="mt-3 text-center" *ngIf="!success">
+        Already have an account? <a routerLink="/account/login">Login</a>
+      </div>
+    </div>
+  </div>
+</div>

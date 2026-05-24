@@ -25,14 +25,15 @@ export class AccountService {
   }
 
   login(email: string, password: string) {
-    return this.http.post<any>(`${baseUrl}/authenticate`, { email, password }, { withCredentials: true })
-      .pipe(map(account => {
-        this.accountSubject.next(account);
-        localStorage.setItem('account', JSON.stringify(account));
-        this.startRefreshTokenTimer();
-        return account;
-      }));
-  }
+  return this.http.post<any>(`${baseUrl}/authenticate`, { email, password }, { withCredentials: true })
+    .pipe(map(account => {
+      console.log('Login response:', account);
+      this.accountSubject.next(account);
+      localStorage.setItem('account', JSON.stringify(account));
+      this.startRefreshTokenTimer();
+      return account;
+    }));
+}
 
   logout() {
     this.http.post<any>(`${baseUrl}/revoke-token`, {}, { withCredentials: true }).subscribe();

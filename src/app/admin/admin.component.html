@@ -1,0 +1,48 @@
+<div class="card p-4">
+  <h4>Admin Panel</h4>
+  <p class="text-muted">Manage all user accounts</p>
+
+  <div *ngIf="loading" class="text-center">
+    <div class="spinner-border" role="status"></div>
+  </div>
+
+  <table class="table table-hover" *ngIf="!loading">
+    <thead class="table-dark">
+      <tr>
+        <th>#</th>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Role</th>
+        <th>Verified</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let account of accounts">
+        <td>{{account.id}}</td>
+        <td>{{account.firstName}} {{account.lastName}}</td>
+        <td>{{account.email}}</td>
+        <td>
+          <span class="badge"
+            [class.bg-danger]="account.role === 'Admin'"
+            [class.bg-primary]="account.role === 'User'">
+            {{account.role}}
+          </span>
+        </td>
+        <td>
+          <span class="badge"
+            [class.bg-success]="account.isVerified"
+            [class.bg-warning]="!account.isVerified">
+            {{account.isVerified ? 'Verified' : 'Pending'}}
+          </span>
+        </td>
+        <td>
+          <button class="btn btn-sm btn-danger"
+            (click)="deleteAccount(account.id)">
+            Delete
+          </button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

@@ -1,0 +1,26 @@
+<nav class="navbar navbar-expand navbar-dark bg-dark px-3" *ngIf="account">
+  <a class="navbar-brand" routerLink="/">TS Auth App</a>
+  <ul class="navbar-nav me-auto">
+    <li class="nav-item">
+      <a class="nav-link" routerLink="/home">Home</a>
+    </li>
+    <li class="nav-item" *ngIf="isAdmin">
+      <a class="nav-link" routerLink="/admin">Admin</a>
+    </li>
+  </ul>
+  <ul class="navbar-nav ms-auto">
+    <li class="nav-item dropdown" *ngIf="account">
+      <a class="nav-link dropdown-toggle" data-bs-toggle="dropdown">
+        {{account.firstName}} {{account.lastName}}
+      </a>
+      <div class="dropdown-menu dropdown-menu-end">
+        <a class="dropdown-item" routerLink="/account/profile">Profile</a>
+        <a class="dropdown-item" (click)="logout()">Logout</a>
+      </div>
+    </li>
+  </ul>
+</nav>
+
+<div class="container mt-4">
+  <router-outlet></router-outlet>
+</div>

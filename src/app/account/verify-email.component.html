@@ -1,0 +1,20 @@
+<div class="row justify-content-center mt-5">
+  <div class="col-md-5">
+    <div class="card p-4 text-center">
+      <div *ngIf="verifying">
+        <div class="spinner-border text-primary mb-3"></div>
+        <p>Verifying your email...</p>
+      </div>
+      <div *ngIf="success">
+        <h4 class="text-success">✅ Email Verified!</h4>
+        <p>Your email has been verified successfully.</p>
+        <a routerLink="/account/login" class="btn btn-primary">Login</a>
+      </div>
+      <div *ngIf="error">
+        <h4 class="text-danger">❌ Verification Failed</h4>
+        <p>{{error}}</p>
+        <a routerLink="/account/login" class="btn btn-secondary">Go to Login</a>
+      </div>
+    </div>
+  </div>
+</div>

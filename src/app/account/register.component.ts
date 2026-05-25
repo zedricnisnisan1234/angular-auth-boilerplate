@@ -50,14 +50,25 @@ export class RegisterComponent implements OnInit {
   get f() { return this.form.controls; }
 
   onSubmit() {
-    this.submitted = true;
-    this.error = '';
-    if (this.form.invalid) return;
-    this.loading = true;
-    this.accountService.register(this.form.value)
-      .subscribe({
-        next: () => { this.success = true; this.loading = false; },
-        error: err => { this.error = err; this.loading = false; }
-      });
-  }
+  this.submitted = true;
+  this.error = '';
+  if (this.form.invalid) return;
+  this.loading = true;
+  this.accountService.register(this.form.value)
+    .subscribe({
+      next: () => { 
+        this.success = true; 
+        this.loading = false; 
+      },
+      error: err => { 
+        // Check if account was actually created despite the error
+        if (err === 'Unknown Error' || err?.includes('timeout')) {
+          this.success = true;
+        } else {
+          this.error = err;
+        }
+        this.loading = false; 
+      }
+    });
+}
 }

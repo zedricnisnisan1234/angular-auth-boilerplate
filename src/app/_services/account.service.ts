@@ -4,6 +4,7 @@ import { HttpClient } from '@angular/common/http';
 import { BehaviorSubject, Observable } from 'rxjs';
 import { map, finalize } from 'rxjs/operators';
 import { environment } from '../../environments/environment';
+console.log('API URL:', environment.apiUrl);
 import { Account } from '../_models';
 
 const baseUrl = `${environment.apiUrl}/accounts`;

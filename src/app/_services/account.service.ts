@@ -7,7 +7,7 @@ import { environment } from '../../environments/environment';
 console.log('API URL:', environment.apiUrl);
 import { Account } from '../_models';
 
-const baseUrl = `${environment.apiUrl}/accounts`;
+const baseUrl = `https://typescript-crud-api.onrender.com/accounts`;
 
 @Injectable({ providedIn: 'root' })
 export class AccountService {
